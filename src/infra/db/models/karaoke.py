@@ -32,7 +32,9 @@ class Karaoke(BaseIdTimeStampModel, GuildIdMixin):
 
     host_id: Mapped[int] = mapped_column(BigInteger, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
-    description: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    description: Mapped[str | None] = mapped_column(
+        String(1000), nullable=True
+    )
     prizes: Mapped[list[str] | None] = mapped_column(
         ARRAY(String(255)), nullable=True
     )
